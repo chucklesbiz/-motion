@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MOTION — Live in the City | Get Tickets</title>
+<meta name="description" content="MOTION — an electric night of music, lights, and movement. Tickets on sale now.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="MOTION">
+<meta property="og:description" content="An electric night of music, lights, and movement. Tickets on sale now.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #2b2a28;
+    --bg-soft: #333230;
+    --neon-blue: #00e0ff;
+    --neon-green: #39ff8a;
+    --white: #f5f6fa;
+    --grey: #9a9aa5;
+    --line: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.gradient-ready {
+    background: transparent;
+  }
+
+  #gradient-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+    display: block;
+    pointer-events: none;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .accent { color: var(--neon-blue); }
+  .accent-green { color: var(--neon-green); }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: linear-gradient(to bottom, rgba(6,6,8,0.9), transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-cta {
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: all 0.25s ease;
+  }
+  .nav-cta:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,224,255,0.6);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  html, body {
+    position: relative;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  .hero, section, footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 1;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5);
+  }
+
+  .hero-logo {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    height: 140px;
+    width: auto;
+    max-width: 80%;
+    z-index: 2;
+    filter: drop-shadow(0 0 40px rgba(0,0,0,0.5));
+  }
+
+  .hero-cta {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-block;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(6,6,8,0.4);
+    backdrop-filter: blur(6px);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .hero-cta:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 24px rgba(0,224,255,0.6);
+  }
+
+  /* ---------- SECTIONS GENERAL ---------- */
+  section {
+    position: relative;
+    padding: 90px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--neon-blue);
+    font-weight: 600;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about {
+    text-align: center;
+  }
+  .about p {
+    max-width: 680px;
+    margin: 0 auto 14px;
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    color: var(--grey);
+    line-height: 1.6;
+  }
+  .about p b { color: var(--white); font-weight: 600; }
+
+  /* ---------- TICKETS ---------- */
+  .tickets {
+    text-align: center;
+  }
+
+  /* ---------- LUMA EMBED ---------- */
+  .luma-embed-wrap {
+    text-align: center;
+  }
+  .luma-checkout-embed {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 50px 24px 30px;
+    text-align: center;
+  }
+
+  .footer-mark {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+  .footer-mark svg {
+    filter: drop-shadow(0 0 12px rgba(0,224,255,0.35));
+  }
+
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .social-row a {
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .social-row a svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+  .social-row a:hover {
+    color: var(--white);
+    transform: scale(1.12);
+  }
+
+  .footer-contact {
+    color: var(--grey);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .footer-contact a:hover { color: var(--neon-green); }
+
+  .footer-fine {
+    color: #55555f;
+    font-size: 0.75rem;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 20px; }
+    .hero { height: 70vh; }
+    .hero-logo { height: 80px; top: 20px; left: 20px; }
+    .hero-bg { width: 220px; height: 220px; top: 45%; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="gradient-canvas"></canvas>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <img class="hero-bg" src="rave.png" alt="Crowd at a MOTION event">
+  <img class="hero-logo" src="logo.png" alt="MOTION">
+</section>
+
+<!-- ================= TICKETS ================= -->
+<section class="tickets" id="tickets">
+  <div class="luma-embed-wrap" id="luma">
+    <!--
+      Replace YOUR-EVENT-ID below with your real Luma event id, e.g. evt-abc123
+      Luma embed docs: https://lu.ma/embed
+    -->
+    <iframe
+      class="luma-checkout-embed"
+      src="https://lu.ma/embed/event/YOUR-EVENT-ID/simple"
+      width="100%"
+      height="450"
+      frameborder="0"
+      style="border-radius: 16px;"
+      allow="fullscreen; payment"
+      aria-hidden="false">
+    </iframe>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="social-row">
+    <a href="https://www.instagram.com/motion.parties_/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.555.556.899 1.113 1.153 1.772.248.637.415 1.363.465 2.428.05 1.066.06 1.405.06 4.122s-.01 3.056-.06 4.122c-.05 1.065-.217 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.248-1.363.415-2.428.465-1.066.05-1.405.06-4.122.06s-3.056-.01-4.122-.06c-1.065-.05-1.79-.217-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.01-3.056.06-4.122c.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.986.01-4.04.058-.976.045-1.505.207-1.858.344-.466.182-.8.398-1.15.748-.35.35-.566.684-.748 1.15-.137.353-.3.882-.344 1.858-.048 1.054-.058 1.37-.058 4.04s.01 2.986.058 4.04c.045.976.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.353.137.882.3 1.858.344 1.054.048 1.37.058 4.04.058s2.987-.01 4.04-.058c.977-.045 1.506-.207 1.859-.344.466-.182.8-.398 1.15-.748.35-.35.566-.684.748-1.15.137-.353.3-.882.344-1.858.048-1.054.058-1.37.058-4.04s-.01-2.986-.058-4.04c-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 0 0-.748-1.15 3.098 3.098 0 0 0-1.15-.748c-.353-.137-.882-.3-1.858-.344-1.054-.048-1.37-.058-4.04-.058zm0 3.064a5.134 5.134 0 1 1 0 10.268 5.134 5.134 0 0 1 0-10.268zm0 8.468a3.334 3.334 0 1 0 0-6.668 3.334 3.334 0 0 0 0 6.668zm6.538-8.671a1.232 1.232 0 1 1-2.464 0 1.232 1.232 0 0 1 2.464 0z"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@motion.parties_" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 2h-3.2v13.6c0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7 0-1.5 1.2-2.7 2.7-2.7.3 0 .6.05.86.13V9.7a6 6 0 0 0-.86-.06A5.97 5.97 0 0 0 4.6 15.6a5.97 5.97 0 0 0 5.97 5.97 5.97 5.97 0 0 0 5.97-5.97V9.1c1.2.85 2.66 1.35 4.23 1.35V7.18c-1-.02-1.9-.34-2.65-.86A4.86 4.86 0 0 1 16.5 2.5V2z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('gradient-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: false, antialias: true });
+  } catch (e) {
+    return; // WebGL unsupported — body keeps its solid fallback background
+  }
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+  var mouse = { x: 0.5, y: 0.4 };
+  var targetMouse = { x: 0.5, y: 0.4 };
+
+  var uniforms = {
+    u_time: { value: 0 },
+    u_mouse: { value: new THREE.Vector2(0.5, 0.4) },
+    u_resolution: { value: new THREE.Vector2(1, 1) },
+    // MOTION palette: deep black base, purple glow blobs matching the logo
+    u_colorBase: { value: new THREE.Color(0x060608) },
+    u_colorA: { value: new THREE.Color(0x9b7cff) },
+    u_colorB: { value: new THREE.Color(0x6a3df5) }
+  };
+
+  var material = new THREE.ShaderMaterial({
+    uniforms: uniforms,
+    vertexShader: [
+      'void main() {',
+      '  gl_Position = vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'precision highp float;',
+      'uniform float u_time;',
+      'uniform vec2 u_mouse;',
+      'uniform vec2 u_resolution;',
+      'uniform vec3 u_colorBase;',
+      'uniform vec3 u_colorA;',
+      'uniform vec3 u_colorB;',
+      '',
+      'float blob(vec2 uv, vec2 center, float radius) {',
+      '  float d = distance(uv, center);',
+      '  return 1.0 - smoothstep(0.0, radius, d);',
+      '}',
+      '',
+      'void main() {',
+      '  vec2 uv = gl_FragCoord.xy / u_resolution.xy;',
+      '  uv.x *= u_resolution.x / u_resolution.y;',
+      '  vec2 mouseUv = u_mouse;',
+      '  mouseUv.x *= u_resolution.x / u_resolution.y;',
+      '',
+      '  float t = u_time * 0.06;',
+      '',
+      '  vec2 p1 = mouseUv + vec2(sin(t * 1.3) * 0.08, cos(t * 1.1) * 0.06);',
+      '  vec2 p2 = vec2(0.75 + sin(t * 0.8) * 0.18, 0.65 + cos(t * 0.7) * 0.18);',
+      '  vec2 p3 = vec2(0.25 + cos(t * 0.6) * 0.15, 0.25 + sin(t * 0.9) * 0.15);',
+      '',
+      '  float b1 = blob(uv, p1, 2.2) * 1.0;',
+      '  float b2 = blob(uv, p2, 2.4) * 1.0;',
+      '  float b3 = blob(uv, p3, 2.0) * 1.0;',
+      '',
+      '  vec3 base = mix(u_colorA * 0.55, u_colorB * 0.55, 0.5);',
+      '  vec3 color = base;',
+      '  color = mix(color, u_colorA, clamp(b1, 0.0, 1.0));',
+      '  color = mix(color, u_colorB, clamp(b2, 0.0, 1.0));',
+      '  color = mix(color, u_colorA * 0.7 + u_colorB * 0.3, clamp(b3, 0.0, 1.0));',
+      '',
+      '  gl_FragColor = vec4(color, 1.0);',
+      '}'
+    ].join('\n')
+  });
+
+  var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  scene.add(quad);
+
+  function resize() {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    uniforms.u_resolution.value.set(w, h);
+  }
+
+  function onPointerMove(clientX, clientY) {
+    targetMouse.x = clientX / window.innerWidth;
+    targetMouse.y = 1.0 - clientY / window.innerHeight;
+  }
+
+  window.addEventListener('mousemove', function (e) {
+    onPointerMove(e.clientX, e.clientY);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) {
+      onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', resize, { passive: true });
+
+  resize();
+
+  var clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    var dt = clock.getDelta();
+
+    // ease mouse toward target for a smooth, drifting feel
+    mouse.x += (targetMouse.x - mouse.x) * 0.04;
+    mouse.y += (targetMouse.y - mouse.y) * 0.04;
+    uniforms.u_mouse.value.set(mouse.x, mouse.y);
+
+    uniforms.u_time.value += dt * (prefersReducedMotion ? 0.15 : 1.0);
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+  document.body.classList.add('gradient-ready');
+})();
+</script>
+
+</body>
+</html>
